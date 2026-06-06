@@ -1,0 +1,116 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Information about a registered user in Chat Box",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "username": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "avatar": { "type": "string" },
+        "followersCount": { "type": "number" },
+        "followingCount": { "type": "number" },
+        "bio": { "type": "string" }
+      },
+      "required": ["id", "username", "email"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Details of a looping visual video Reel or stationary visual Pin",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "creatorAvatar": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "media_url": { "type": "string" },
+        "is_video": { "type": "number" },
+        "category": { "type": "string" },
+        "likesCount": { "type": "number" },
+        "savesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "aspectRatio": { "type": "string" },
+        "likedBy": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "savedBy": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["id", "userId", "title", "imageUrl", "category", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "User dialogues comments appended to a specific Pin or Reel",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "post_id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "user_name": { "type": "string" },
+        "user_avatar": { "type": "string" },
+        "text": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "post_id", "user_id", "text", "created_at"]
+    },
+    "Follow": {
+      "title": "Follow",
+      "description": "Association representing follow actions between creators",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string" },
+        "followingId": { "type": "string" }
+      },
+      "required": ["followerId", "followingId"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Dynamic user notifications trigger states",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "sender_id": { "type": "string" },
+        "sender_name": { "type": "string" },
+        "sender_avatar": { "type": "string" },
+        "type": { "type": "string" },
+        "post_id": { "type": "string" },
+        "post_title": { "type": "string" },
+        "comment_text": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "is_read": { "type": "boolean" }
+      },
+      "required": ["id", "user_id", "sender_id", "type", "created_at", "is_read"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User registration collections and bio records"
+    },
+    "/posts/{postId}": {
+      "schema": "Post",
+      "description": "Primary visual Pins and looping vertical video Reels"
+    },
+    "/comments/{commentId}": {
+      "schema": "Comment",
+      "description": "Dialogues comments thread matching individual posts"
+    },
+    "/follows/{followId}": {
+      "schema": "Follow",
+      "description": "Pairwise mapping of follow tracking indexes"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "User trigger activity logs and queues"
+    }
+  }
+}
